@@ -1,0 +1,92 @@
+:host {
+  display: block;
+  background-color: #102d3b;
+  font-family: 'Inter', sans-serif;
+  color: #e6edf0;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 30px;
+}
+
+section {
+  padding: 70px 0;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #e9c468;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title:after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 70px;
+  height: 3px;
+  background: #e9c468;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.service-card {
+  background: #1a3f4b;
+  padding: 28px 20px;
+  border-radius: 12px;
+  transition: 0.2s;
+  border-left: 5px solid #e9c468;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.service-card i {
+  font-size: 2.2rem;
+  color: #e9c468;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  font-size: 1.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  margin-bottom: 10px;
+}
+
+footer {
+  background: #08202a;
+  padding: 40px 0;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #25d366;
+  color: white;
+  border-radius: 50px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  z-index: 99;
+}
+
+@media (max-width: 800px) {
+  .section-title {
+    font-size: 2.2rem;
+  }
+}

@@ -1,0 +1,24 @@
+<section>
+  <div class="container">
+    <h2 class="section-title">Procesos que llevamos</h2>
+    <div class="service-grid">
+      @for (servicio of servicios; track servicio.title) {
+        <div class="service-card">
+          <i [class]="servicio.icon"></i>
+          <h3>{{ servicio.title }}</h3>
+          <p>{{ servicio.description }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Evandro & Asociados - Estudio Jurídico. Defendemos tus derechos.</p>
+  </div>
+</footer>
+
+<a href="https://wa.me/51942618578" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i> Consulta rápida
+</a>
