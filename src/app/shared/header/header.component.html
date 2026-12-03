@@ -1,0 +1,30 @@
+<header>
+  <div class="container header-flex">
+    <div class="logo-area">
+      <img
+        src="MIGUELEVANDRO.png"
+        alt="Logo E&A"
+        class="logo-img"
+        (error)="onLogoError($event)">
+      <div class="logo-text">
+        <span class="main-brand">E&A</span>
+        <span class="sub-brand">EVANDRO & ASOCIADOS</span>
+        <span class="sub-brand small">ESTUDIO JURÍDICO</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        @for (link of navLinks; track link.path) {
+          <li>
+            <a
+              [routerLink]="link.path"
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: link.path === '/' }">
+              {{ link.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

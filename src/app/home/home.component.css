@@ -1,0 +1,85 @@
+section {
+  padding: 70px 0;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: #e9c468;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 70px;
+  height: 3px;
+  background: #e9c468;
+}
+
+.hero-sub {
+  font-size: 1.2rem;
+  max-width: 700px;
+  margin-top: 10px;
+}
+
+.info-abogado {
+  background: #1a3f4b;
+  border-radius: 24px;
+  padding: 30px;
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  border: 1px solid #2c6e7e;
+}
+
+.datos-personales h3,
+.contacto-directo h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: #e9c468;
+  margin-bottom: 20px;
+}
+
+.badge-casm {
+  background: #e9c46820;
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 40px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-left: 3px solid #e9c468;
+  margin-top: 8px;
+  margin-bottom: 15px;
+}
+
+.contacto-sub {
+  margin-bottom: 12px;
+}
+
+.consulta-box {
+  background: #2c6e7e;
+  border-radius: 40px;
+  padding: 12px 20px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .section-title {
+    font-size: 2.2rem;
+  }
+}

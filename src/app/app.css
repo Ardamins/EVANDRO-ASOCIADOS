@@ -1,0 +1,8 @@
+/* Estilos globales del layout */
+:host {
+  display: block;
+  background-color: #102d3b;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  color: #e6edf0;
+}
