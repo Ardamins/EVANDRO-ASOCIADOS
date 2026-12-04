@@ -1,0 +1,31 @@
+<!-- Sección Contacto -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Contacto</h2>
+    <div class="contact-info">
+      <p><i class="fas fa-map-marker-alt"></i> {{ contacto.direccion }}</p>
+      <p><i class="fas fa-phone-alt"></i> Teléfono: {{ contacto.telefono }}</p>
+      <p><i class="fas fa-mobile-alt"></i> Celular: {{ contacto.celular }}</p>
+      <p><i class="fas fa-envelope"></i> {{ contacto.email }}</p>
+      <p><i class="fas fa-clock"></i> Atención: {{ contacto.horario }}</p>
+      <hr style="margin: 25px 0; border-color: #2c6e7e;">
+      <p>
+        <i class="fas fa-gavel"></i>
+        <strong>{{ contacto.abogado }}</strong><br>
+        {{ contacto.casm }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>© 2025 Evandro &amp; Asociados - Estudio Jurídico. Justicia y compromiso.</p>
+  </div>
+</footer>
+
+<!-- WhatsApp flotante -->
+<a [href]="whatsappUrl" class="whatsapp-float" target="_blank">
+  <i class="fab fa-whatsapp"></i> Consulta rápida
+</a>
