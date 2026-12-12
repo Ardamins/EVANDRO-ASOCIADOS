@@ -10,33 +10,39 @@ export class ServiciosComponent {
   protected readonly servicios = [
     {
       icon: 'fas fa-tree',
-      title: 'Procesos forestales',
-      description: 'Asesoría legal en aprovechamiento forestal, sanciones y autorizaciones.'
-    },
-    {
-      icon: 'fas fa-hard-hat',
-      title: 'Minería ilegal',
-      description: 'Defensa especializada frente a fiscalización, interdicción y aspectos penales.'
+      title: 'Procesos forestales y ambientales',
+      description:
+        'Defensa en procedimientos sancionadores, decomisos, títulos habilitantes y conflictos por aprovechamiento forestal.'
     },
     {
       icon: 'fas fa-gavel',
       title: 'Procesos penales',
-      description: 'Estrategia sólida en todas las etapas del proceso penal.'
+      description:
+        'Patrocinio en investigación preparatoria, juicio oral y apelaciones. Defensa técnica firme en todas las etapas.'
     },
     {
-      icon: 'fas fa-file-contract',
+      icon: 'fas fa-shield-alt',
+      title: 'Delitos de corrupción de funcionarios',
+      description:
+        'Defensa especializada en delitos contra la administración pública, con manejo riguroso de la prueba.'
+    },
+    {
+      icon: 'fas fa-file-signature',
       title: 'Procesos civiles',
-      description: 'Contratos, propiedad, sucesiones, responsabilidad civil.'
+      description:
+        'Contratos, obligaciones, propiedad, familia y responsabilidad civil. Soluciones estratégicas y preventivas.'
     },
     {
-      icon: 'fas fa-building',
-      title: 'Administrativos',
-      description: 'Sancionador y disciplinario. Defensa ante entidades del estado.'
+      icon: 'fas fa-balance-scale',
+      title: 'Procesos administrativos',
+      description:
+        'Procedimientos sancionadores y disciplinarios, recursos administrativos y defensa ante entidades públicas.'
     },
     {
-      icon: 'fas fa-chalkboard-user',
-      title: 'Gestión Forestal',
-      description: 'Cumplimiento normativo, planes de manejo y sostenibilidad legal.'
+      icon: 'fas fa-hard-hat',
+      title: 'Minería ilegal',
+      description:
+        'Defensa en intervenciones, decomisos, formalización y procesos penales ambientales por minería informal.'
     }
   ];
 }

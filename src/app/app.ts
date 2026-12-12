@@ -7,7 +7,12 @@ import { WhatsappButtonComponent } from './shared/whatsapp-button/whatsapp-butto
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, WhatsappButtonComponent],
+  imports: [
+    RouterOutlet,
+    HeaderComponent,
+    FooterComponent,
+    WhatsappButtonComponent
+  ],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

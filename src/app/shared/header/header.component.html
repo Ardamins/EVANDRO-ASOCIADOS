@@ -1,30 +1,61 @@
 <header>
   <div class="container header-flex">
-    <div class="logo-area">
+
+    <!-- Logo -->
+    <a routerLink="/" class="logo-area" (click)="cerrarMenu()" aria-label="Ir al inicio">
       <img
-        src="MIGUELEVANDRO.png"
-        alt="Logo E&A"
+        src="assets/logo/logo.png"
+        alt="Logo Evandro & Asociados"
         class="logo-img"
-        (error)="onLogoError($event)">
+        (error)="onLogoError($event)"
+      />
       <div class="logo-text">
-        <span class="main-brand">E&A</span>
-        <span class="sub-brand">EVANDRO & ASOCIADOS</span>
+        <span class="sub-brand">EVANDRO &amp; ASOCIADOS</span>
         <span class="sub-brand small">ESTUDIO JURÍDICO</span>
       </div>
-    </div>
-    <nav>
+    </a>
+
+    <!-- Botón que despliega el menú lateral -->
+    <button
+      type="button"
+      class="menu-toggle"
+      [class.is-open]="menuAbierto"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuAbierto"
+      aria-controls="main-nav"
+      aria-label="Abrir menú de navegación"
+    >
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+      <span class="menu-bar"></span>
+    </button>
+
+    <!-- Menú lateral desplegable -->
+    <nav
+      id="main-nav"
+      class="main-nav"
+      [class.is-open]="menuAbierto"
+      aria-label="Navegación principal"
+    >
       <ul>
         @for (link of navLinks; track link.path) {
           <li>
             <a
               [routerLink]="link.path"
               routerLinkActive="active"
-              [routerLinkActiveOptions]="{ exact: link.path === '/' }">
+              [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+              (click)="cerrarMenu()"
+            >
               {{ link.label }}
             </a>
           </li>
         }
       </ul>
     </nav>
+
+    <!-- Fondo oscuro al abrir el menú -->
+    @if (menuAbierto) {
+      <div class="menu-backdrop" (click)="cerrarMenu()"></div>
+    }
   </div>
 </header>

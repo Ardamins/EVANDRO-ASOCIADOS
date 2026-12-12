@@ -1,3 +1,4 @@
+/* ===== Base ===== */
 :host {
   display: block;
   background-color: #102d3b;
@@ -6,87 +7,147 @@
 }
 
 .container {
-  max-width: 1300px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 0 30px;
 }
 
-section {
-  padding: 70px 0;
+section.servicios {
+  padding: 90px 0;
+}
+
+/* ===== Encabezado ===== */
+.section-head {
+  max-width: 680px;
+  margin: 0 auto 70px;
+  text-align: center;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #e9c468;
+  margin-bottom: 18px;
 }
 
 .section-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 2.8rem;
+  font-size: 3rem;
   font-weight: 600;
-  color: #e9c468;
-  margin-bottom: 20px;
-  position: relative;
-  display: inline-block;
+  color: #f5f1e6;
+  margin: 0 0 20px;
+  line-height: 1.2;
 }
 
-.section-title:after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 0;
-  width: 70px;
-  height: 3px;
-  background: #e9c468;
+.section-intro {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #b9c8cd;
+  margin: 0;
 }
 
-.service-grid {
+/* ===== Lista de servicios (sin rejilla) ===== */
+.service-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 30px;
-  margin-top: 40px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 70px 80px;
 }
 
-.service-card {
-  background: #1a3f4b;
-  padding: 28px 20px;
-  border-radius: 12px;
-  transition: 0.2s;
-  border-left: 5px solid #e9c468;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+.service-item {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
 }
 
-.service-card i {
-  font-size: 2.2rem;
-  color: #e9c468;
-  margin-bottom: 15px;
-}
-
-.service-card h3 {
-  font-size: 1.5rem;
+.service-num {
   font-family: 'Cormorant Garamond', serif;
-  margin-bottom: 10px;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: rgba(233, 196, 104, 0.25);
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 50px;
 }
 
-footer {
-  background: #08202a;
-  padding: 40px 0;
-  text-align: center;
-  margin-top: 40px;
+.service-body {
+  flex: 1;
 }
 
-.whatsapp-float {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  background: #25d366;
-  color: white;
-  border-radius: 50px;
-  padding: 12px 20px;
+.service-head {
   display: flex;
   align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  z-index: 99;
+  gap: 14px;
+  margin-bottom: 14px;
 }
 
-@media (max-width: 800px) {
+.service-icon {
+  font-size: 1.15rem;
+  color: #e9c468;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.service-item h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #f5f1e6;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.service-item p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: #b9c8cd;
+  margin: 0;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
   .section-title {
-    font-size: 2.2rem;
+    font-size: 2.4rem;
+  }
+
+  .section-head {
+    margin-bottom: 50px;
+  }
+
+  .service-list {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  section.servicios {
+    padding: 60px 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .service-item {
+    gap: 20px;
+  }
+
+  .service-num {
+    font-size: 1.6rem;
+    min-width: 38px;
+  }
+
+  .service-item h3 {
+    font-size: 1.3rem;
+  }
+
+  .service-icon {
+    font-size: 1rem;
   }
 }

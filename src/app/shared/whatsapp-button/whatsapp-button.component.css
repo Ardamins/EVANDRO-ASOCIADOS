@@ -1,17 +1,121 @@
+:host {
+  display: contents;
+}
+
+/* ===== Botón flotante ===== */
 .whatsapp-float {
   position: fixed;
-  bottom: 30px;
-  right: 30px;
-  background: #25d366;
-  color: white;
-  border-radius: 50px;
-  padding: 12px 20px;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  bottom: 28px;
+  right: 28px;
   z-index: 99;
-  font-size: 0.9rem;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+
+  background: linear-gradient(135deg, #25d366 0%, #1ebe5a 100%);
+  color: #ffffff;
+  text-decoration: none;
+
+  font-family: 'Inter', sans-serif;
+
+  padding: 12px 22px 12px 12px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 0 0 0 rgba(37, 211, 102, 0.4);
+}
+
+/* Ícono circular */
+.whatsapp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
+.whatsapp-icon svg {
+  display: block;
+  color: #ffffff;
+}
+
+/* Texto */
+.whatsapp-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.whatsapp-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.whatsapp-sub {
+  font-size: 0.72rem;
+  font-weight: 400;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .whatsapp-float {
+    bottom: 18px;
+    right: 18px;
+    padding: 10px 18px 10px 10px;
+    gap: 10px;
+  }
+
+  .whatsapp-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .whatsapp-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .whatsapp-label {
+    font-size: 0.85rem;
+  }
+
+  .whatsapp-sub {
+    font-size: 0.68rem;
+  }
+}
+
+/* En pantallas muy pequeñas: solo ícono circular */
+@media (max-width: 420px) {
+  .whatsapp-float {
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    gap: 0;
+  }
+
+  .whatsapp-icon {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+  }
+
+  .whatsapp-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .whatsapp-text {
+    display: none;
+  }
 }

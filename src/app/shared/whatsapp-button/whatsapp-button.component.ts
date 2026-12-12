@@ -8,7 +8,9 @@ import { Component } from '@angular/core';
 })
 export class WhatsappButtonComponent {
   protected readonly telefono = '51942618578';
-  protected readonly mensaje = encodeURIComponent('Hola Mgtr. Evandro, necesito asesoría legal.');
+  protected readonly mensaje = encodeURIComponent(
+    'Hola Mgtr. Evandro, necesito asesoría legal.'
+  );
 
   protected get whatsappUrl(): string {
     return `https://wa.me/${this.telefono}?text=${this.mensaje}`;

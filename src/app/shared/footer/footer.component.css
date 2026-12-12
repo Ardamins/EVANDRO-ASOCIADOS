@@ -1,11 +1,172 @@
+:host {
+  display: block;
+}
+
 footer {
   background: #08202a;
   color: #bdd4de;
-  padding: 40px 0;
-  text-align: center;
+  border-top: 1px solid rgba(233, 196, 104, 0.15);
   margin-top: 20px;
 }
 
-.direccion {
-  margin-top: 10px;
+/* ===== Grid principal ===== */
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  gap: 50px;
+  padding-top: 60px;
+  padding-bottom: 50px;
+}
+
+/* ===== Columna marca ===== */
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #e9c468;
+  letter-spacing: 1px;
+  margin: 0 0 4px;
+  line-height: 1;
+}
+
+.footer-tipo {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8fa6ad;
+  margin: 0 0 18px;
+}
+
+.footer-nombre {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #f5f1e6;
+  margin: 0 0 6px;
+}
+
+.footer-abogado {
+  font-size: 0.92rem;
+  color: #bdd4de;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.footer-casm {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e9c468;
+  background: rgba(233, 196, 104, 0.1);
+  border-left: 3px solid #e9c468;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+/* ===== Encabezados de columnas ===== */
+.footer-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #e9c468;
+  margin: 0 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(233, 196, 104, 0.2);
+}
+
+/* ===== Listas ===== */
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #bdd4de;
+}
+
+.footer-list li i {
+  color: #e9c468;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  margin-top: 3px;
+  width: 16px;
+  text-align: center;
+}
+
+.footer-list a {
+  color: #bdd4de;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.footer-list a:hover {
+  color: #e9c468;
+}
+
+/* Áreas: viñeta tipo guion */
+.footer-list--areas li i {
+  font-size: 0.75rem;
+}
+
+/* ===== Barra inferior ===== */
+.footer-bottom {
+  border-top: 1px solid rgba(44, 90, 110, 0.4);
+  padding: 20px 0;
+  background: #061820;
+}
+
+.footer-bottom p {
+  font-size: 0.82rem;
+  color: #8fa6ad;
+  margin: 0;
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding-top: 50px;
+    padding-bottom: 40px;
+  }
+
+  .footer-marca {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .footer-marca .footer-casm {
+    display: inline-block;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 40px;
+    padding-bottom: 30px;
+  }
+
+  .footer-brand {
+    font-size: 1.8rem;
+  }
+
+  .footer-heading {
+    font-size: 1.05rem;
+  }
+
+  .footer-list li {
+    font-size: 0.88rem;
+  }
 }

@@ -1,6 +1,4 @@
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 
 interface Caso {
   src: string;
@@ -10,57 +8,81 @@ interface Caso {
 @Component({
   selector: 'app-casos',
   standalone: true,
-  imports: [CommonModule, RouterModule],
   templateUrl: './casos.component.html',
-  styleUrls: ['./casos.component.css']
+  styleUrl: './casos.component.css'
 })
 export class CasosComponent implements OnInit, OnDestroy {
-  // 👇 Agrega más casos aquí (solo copia y pega un objeto)
-  casos: Caso[] = [
-    { src: 'assets/FOTOEVANDRO.png', alt: 'Caso forestal' },
-    { src: 'assets/penal.png',       alt: 'Audiencia penal' },
-    { src: 'assets/administrativo.png', alt: 'Defensa minería' }
+  protected readonly casos: Caso[] = [
+    {
+      src: 'assets/casos/procesoforestales.jpeg',
+      alt: 'Caso forestal en la Amazonía'
+    },
+    {
+      src: 'assets/casos/defensapenal.jpeg',
+      alt: 'Defensa penal en audiencia'
+    },
+    {
+      src: 'assets/casos/procesosadministrativos.jpeg',
+      alt: 'Proceso administrativo sancionador'
+    },
+    {
+      src: 'assets/casos/mineriailegal.jpeg',
+      alt: 'Minería ilegal: decomiso'
+    },
+    {
+      src: 'assets/casos/procesosciviles.jpeg',
+      alt: 'Consultoría civil y contractual'
+    }
   ];
 
-  currentIndex = 0;
-  whatsappUrl = 'https://wa.me/51942618578';
+  protected currentIndex = 0;
 
-  ngOnInit(): void {
-    this.updateCarousel();
-  }
-
-  ngOnDestroy(): void {
-    // No hay listeners manuales que limpiar (usamos HostListener)
-  }
-
-  get totalImages(): number {
-    return this.casos.length;
-  }
+  private autoPlayId: ReturnType<typeof setInterval> | null = null;
+  private readonly autoPlayMs = 4000;
 
   get transformStyle(): string {
     return `translateX(-${this.currentIndex * 100}%)`;
   }
 
+  ngOnInit(): void {
+    this.startAutoPlay();
+  }
+
+  ngOnDestroy(): void {
+    this.stopAutoPlay();
+  }
+
   nextImage(): void {
-    if (this.totalImages === 0) return;
-    this.currentIndex = (this.currentIndex + 1) % this.totalImages;
-    this.updateCarousel();
+    this.currentIndex = (this.currentIndex + 1) % this.casos.length;
   }
 
-  prevImage(): void {
-    if (this.totalImages === 0) return;
-    this.currentIndex = (this.currentIndex - 1 + this.totalImages) % this.totalImages;
-    this.updateCarousel();
+  goToImage(index: number): void {
+    this.currentIndex = index;
+    this.restartAutoPlay();
   }
 
-  // Recalcular al redimensionar (equivalente al window.addEventListener('resize'))
-  @HostListener('window:resize')
-  onResize(): void {
-    this.updateCarousel();
+  pauseAutoPlay(): void {
+    this.stopAutoPlay();
   }
 
-  private updateCarousel(): void {
-    // El binding [style.transform] ya hace el trabajo;
-    // este método queda como hook para futuras extensiones.
+  resumeAutoPlay(): void {
+    this.startAutoPlay();
+  }
+
+  private startAutoPlay(): void {
+    this.stopAutoPlay();
+    this.autoPlayId = setInterval(() => this.nextImage(), this.autoPlayMs);
+  }
+
+  private stopAutoPlay(): void {
+    if (this.autoPlayId !== null) {
+      clearInterval(this.autoPlayId);
+      this.autoPlayId = null;
+    }
+  }
+
+  private restartAutoPlay(): void {
+    this.stopAutoPlay();
+    this.startAutoPlay();
   }
 }

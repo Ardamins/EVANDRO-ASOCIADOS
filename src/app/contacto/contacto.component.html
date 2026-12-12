@@ -1,31 +1,75 @@
-<!-- Sección Contacto -->
-<section>
+<section class="contacto-section">
   <div class="container">
-    <h2 class="section-title">Contacto</h2>
-    <div class="contact-info">
-      <p><i class="fas fa-map-marker-alt"></i> {{ contacto.direccion }}</p>
-      <p><i class="fas fa-phone-alt"></i> Teléfono: {{ contacto.telefono }}</p>
-      <p><i class="fas fa-mobile-alt"></i> Celular: {{ contacto.celular }}</p>
-      <p><i class="fas fa-envelope"></i> {{ contacto.email }}</p>
-      <p><i class="fas fa-clock"></i> Atención: {{ contacto.horario }}</p>
-      <hr style="margin: 25px 0; border-color: #2c6e7e;">
-      <p>
-        <i class="fas fa-gavel"></i>
-        <strong>{{ contacto.abogado }}</strong><br>
-        {{ contacto.casm }}
+    <div class="section-head">
+      <span class="section-tag">Estamos para ayudarte</span>
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-intro">
+        Comunícate con nosotros para una consulta estratégica.
+        Atendemos casos penales, forestales, minería ilegal, civiles y administrativos.
       </p>
+    </div>
+
+    <div class="contacto-layout">
+
+      <!-- Columna izquierda: datos -->
+      <div class="contacto-datos">
+        <div class="dato-item">
+          <i class="fas fa-map-marker-alt dato-icon" aria-hidden="true"></i>
+          <div class="dato-body">
+            <h3>Dirección</h3>
+            <p>{{ contacto.direccion }}</p>
+          </div>
+        </div>
+
+        <div class="dato-item">
+          <i class="fas fa-phone-alt dato-icon" aria-hidden="true"></i>
+          <div class="dato-body">
+            <h3>Teléfonos</h3>
+            <p>
+              Fijo: {{ contacto.telefono }}<br>
+              Celular: {{ contacto.celular }}
+            </p>
+          </div>
+        </div>
+
+        <div class="dato-item">
+          <i class="fas fa-envelope dato-icon" aria-hidden="true"></i>
+          <div class="dato-body">
+            <h3>Correo</h3>
+            <p>
+              <a [href]="'mailto:' + contacto.email">{{ contacto.email }}</a>
+            </p>
+          </div>
+        </div>
+
+        <div class="dato-item">
+          <i class="fas fa-clock dato-icon" aria-hidden="true"></i>
+          <div class="dato-body">
+            <h3>Horario de atención</h3>
+            <p>{{ contacto.horario }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna derecha: tarjeta del abogado -->
+      <aside class="abogado-panel">
+        <span class="panel-tag">Abogado principal</span>
+        <h3>{{ contacto.abogado }}</h3>
+        <span class="badge-casm">{{ contacto.casm }}</span>
+        <p class="abogado-nota">
+          Consulta estratégica 24/7. Tu tranquilidad es nuestra misión.
+        </p>
+        <a
+          [href]="whatsappUrl"
+          class="btn-whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+          <span>Escribir por WhatsApp</span>
+        </a>
+      </aside>
+
     </div>
   </div>
 </section>
-
-<!-- Footer -->
-<footer>
-  <div class="container">
-    <p>© 2025 Evandro &amp; Asociados - Estudio Jurídico. Justicia y compromiso.</p>
-  </div>
-</footer>
-
-<!-- WhatsApp flotante -->
-<a [href]="whatsappUrl" class="whatsapp-float" target="_blank">
-  <i class="fab fa-whatsapp"></i> Consulta rápida
-</a>

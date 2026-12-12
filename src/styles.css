@@ -1,19 +1,114 @@
-* {
+/* ===== Reset ===== */
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* ===== Variables globales ===== */
+:root {
+  --color-fondo: #102d3b;
+  --color-fondo-oscuro: #08202a;
+  --color-fondo-header: #0a1f28;
+  --color-tarjeta: #153742;
+  --color-borde: #2c6e7e;
+  --color-borde-suave: #1f4a5a;
+  --color-dorado: #e9c468;
+  --color-dorado-suave: rgba(233, 196, 104, 0.1);
+  --color-dorado-borde: rgba(233, 196, 104, 0.35);
+  --color-texto: #e6edf0;
+  --color-texto-suave: #b9c8cd;
+  --color-texto-muted: #8fa6ad;
+  --color-whatsapp: #25d366;
+
+  --fuente-titulo: 'Cormorant Garamond', serif;
+  --fuente-cuerpo: 'Inter', sans-serif;
+}
+
+/* ===== Base ===== */
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--fuente-cuerpo);
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+/* ===== Utilidades globales ===== */
 .container {
   max-width: 1300px;
   margin: 0 auto;
   padding: 0 30px;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-dorado);
+  border-left: 3px solid var(--color-dorado);
+  padding-left: 12px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--fuente-titulo);
+  font-size: 2.8rem;
+  font-weight: 600;
+  color: var(--color-dorado);
+  margin: 0 0 18px;
+  position: relative;
+  padding-bottom: 16px;
+  display: inline-block;
+}
+
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 70px;
+  height: 3px;
+  background: var(--color-dorado);
+}
+
+.section-intro {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--color-texto-suave);
+  margin: 0;
+  max-width: 700px;
+}
+
+/* ===== Responsive base ===== */
+@media (max-width: 900px) {
+  .section-title {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
 }

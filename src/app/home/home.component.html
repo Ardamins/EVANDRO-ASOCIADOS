@@ -1,29 +1,103 @@
-<section id="inicio">
+<!-- ===== Hero principal ===== -->
+<section id="inicio" class="hero-section">
   <div class="container">
     <div class="hero">
-      <div>
+
+      <!-- Bloque izquierdo -->
+      <div class="hero-texto">
+        <span class="hero-tag">Estudio Jurídico Especializado</span>
         <h1 class="section-title">
           Defensa firme,<br>justicia con estrategia
         </h1>
         <p class="hero-sub">
-          Expertos en derecho penal, forestal, minería ilegal, civil y administrativo.
-          Protegemos tu legado y tu tranquilidad.
+          Somos un estudio jurídico comprometido con la defensa técnica y estratégica
+          de nuestros clientes. Atendemos casos penales, forestales, de minería ilegal,
+          civiles y administrativos, con rigor profesional y vocación de servicio.
         </p>
+        <p class="hero-sub">
+          Protegemos tu legado, tu patrimonio y tu tranquilidad. Cada caso recibe
+          un análisis personalizado y una estrategia diseñada para obtener resultados.
+        </p>
+
+        <div class="hero-servicios">
+          @for (esp of especialidades; track esp) {
+            <span>{{ esp }}</span>
+          }
+        </div>
+
+        <div class="hero-cta">
+          <a [href]="whatsappUrl" target="_blank" rel="noopener" class="btn-primario">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+            Consulta gratuita
+          </a>
+          <a routerLink="/servicios" class="btn-secundario">
+            Ver servicios
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
 
+      <!-- Bloque derecho: tarjeta del abogado -->
       <div class="info-abogado">
         <div class="datos-personales">
-          <h3><i class="fas fa-gavel"></i> {{ abogado.nombre }}</h3>
+          <span class="card-tag">Abogado principal</span>
+          <h3>{{ abogado.nombre }}</h3>
           <div class="badge-casm">{{ abogado.casm }}</div>
         </div>
+
+        <div class="separador"></div>
+
         <div class="contacto-directo">
           <h3>Luchamos por tus derechos</h3>
-          <p class="contacto-sub">¡Tu tranquilidad es nuestra misión!</p>
+          <p class="contacto-sub">
+            Asesoría legal estratégica, confidencial y orientada a resultados.
+            Tu tranquilidad es nuestra misión.
+          </p>
           <div class="consulta-box">
-            <i class="fas fa-balance-scale"></i> Consulta estratégica 24/7
+            <span class="consulta-icono">&#9878;</span>
+            <span>Consulta estratégica 24/7</span>
           </div>
         </div>
       </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== Franja de estadísticas ===== -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      @for (stat of estadisticas; track stat.etiqueta) {
+        <div class="stat-item">
+          <span class="stat-valor">{{ stat.valor }}</span>
+          <span class="stat-etiqueta">{{ stat.etiqueta }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ===== Por qué elegirnos ===== -->
+<section class="beneficios-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-tag">Por qué elegirnos</span>
+      <h2 class="section-title">Compromiso, estrategia y resultados</h2>
+      <p class="section-intro">
+        No somos un despacho más. Somos tu aliado legal: analizamos cada caso
+        a fondo, diseñamos una estrategia y la ejecutamos con firmeza.
+      </p>
+    </div>
+
+    <div class="beneficios-grid">
+      @for (b of beneficios; track b.titulo) {
+        <article class="beneficio-item">
+          <i [class]="b.icono + ' beneficio-icono'" aria-hidden="true"></i>
+          <h3>{{ b.titulo }}</h3>
+          <p>{{ b.descripcion }}</p>
+        </article>
+      }
     </div>
   </div>
 </section>

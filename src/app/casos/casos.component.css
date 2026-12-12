@@ -1,11 +1,9 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
+/* ===== Base ===== */
 :host {
   display: block;
   background-color: #102d3b;
   font-family: 'Inter', sans-serif;
   color: #e6edf0;
-  min-height: 100vh;
 }
 
 .container {
@@ -14,210 +12,166 @@
   padding: 0 30px;
 }
 
-/* Header */
-header {
-  background-color: #0a1f28;
-  padding: 18px 0;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  border-bottom: 1px solid #2c5a6e;
+/* ===== Sección ===== */
+.casos-section {
+  padding: 0 0 90px;
+  background-color: #102d3b;
 }
 
-.header-flex {
+/* ===== Carrusel full-width ===== */
+.carousel-viewport {
+  position: relative;
+  width: 100%;
+  background: #0a1f28;
+  border-bottom: 1px solid #1f4a5a;
+  overflow: hidden;
+}
+
+.carousel-track-wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.carousel-track {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
+  width: 100%;
+  transition: transform 0.7s ease-in-out;
 }
 
-.logo-area {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.logo-img {
-  height: 70px;
-  width: auto;
-  max-width: 70px;
-  object-fit: contain;
-}
-
-.logo-text .main-brand {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.9rem;
-  font-weight: 700;
-  color: #e9c468;
-}
-
-.logo-text .sub-brand {
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 2px;
-  color: #cbd8e0;
-  text-transform: uppercase;
+.carousel-slide {
+  flex: 0 0 100%;
+  margin: 0;
+  position: relative;
   display: block;
 }
 
-/* Navegación */
-nav ul {
+.carousel-img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-slide-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    rgba(8, 32, 42, 0.92),
+    rgba(8, 32, 42, 0)
+  );
+  color: #f5f1e6;
+  font-size: 0.95rem;
+  padding: 36px 48px 24px;
+  text-align: left;
+}
+
+/* ===== Indicadores (mínimos, sin caja) ===== */
+.carousel-dots {
   display: flex;
-  list-style: none;
-  gap: 32px;
+  justify-content: center;
+  gap: 12px;
+  margin: 26px auto 0;
 }
 
-nav ul li a {
-  text-decoration: none;
-  font-weight: 500;
-  color: #d4e2ec;
-  padding-bottom: 5px;
-  border-bottom: 2px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
+.carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(233, 196, 104, 0.35);
   cursor: pointer;
+  padding: 0;
 }
 
-nav ul li a:hover,
-nav ul li a.active {
+.carousel-dot.is-active {
+  background: #e9c468;
+  width: 26px;
+  border-radius: 4px;
+}
+
+/* ===== Encabezado debajo del carrusel ===== */
+.casos-head {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 60px 30px 0;
+  text-align: center;
+}
+
+.section-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
   color: #e9c468;
-  border-bottom-color: #e9c468;
-}
-
-/* Secciones */
-section {
-  padding: 70px 0;
+  margin-bottom: 16px;
 }
 
 .section-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 2.8rem;
+  font-size: 3rem;
   font-weight: 600;
-  color: #e9c468;
-  margin-bottom: 20px;
-  display: inline-block;
-  position: relative;
+  color: #f5f1e6;
+  margin: 0 0 22px;
+  line-height: 1.2;
 }
 
-.section-title::after {
-  content: '';
-  position: absolute;
-  bottom: -10px;
-  left: 0;
-  width: 70px;
-  height: 3px;
-  background: #e9c468;
+.section-intro {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: #b9c8cd;
+  margin: 0;
 }
 
-/* Carrusel */
-.carousel-container {
-  position: relative;
-  max-width: 900px;
-  margin: 40px auto 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.carousel-frame {
-  border: 8px solid #d4af37;
-  border-radius: 20px;
-  box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.4);
-  background: #fff;
-  overflow: hidden;
-  width: 100%;
-  max-width: 750px;
-  aspect-ratio: 16 / 10;
-}
-
-.carousel-images {
-  display: flex;
-  transition: transform 0.5s ease-in-out;
-  height: 100%;
-  width: 100%;
-}
-
-.carousel-img {
-  min-width: 100%;
-  object-fit: cover;
-  height: 100%;
-  width: 100%;
-  display: block;
-}
-
-.carousel-btn {
-  background: #d4af37cc;
-  border: none;
-  color: #102d3b;
-  font-size: 2.5rem;
-  cursor: pointer;
-  padding: 0 18px;
-  height: 60px;
-  border-radius: 60px;
-  margin: 0 10px;
-  font-weight: bold;
-  transition: 0.2s;
-}
-
-.carousel-btn:hover {
-  background: #b58d2e;
-  color: white;
-  transform: scale(1.02);
-}
-
-.carousel-caption {
-  text-align: center;
-  margin-top: 18px;
-  font-style: italic;
-  color: #cbd8e0;
-}
-
-/* Footer */
-footer {
-  background: #08202a;
-  padding: 40px 0;
-  text-align: center;
-  margin-top: 40px;
-}
-
-/* WhatsApp flotante */
-.whatsapp-float {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  background: #25d366;
-  color: white;
-  border-radius: 50px;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  z-index: 99;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  transition: transform 0.2s ease;
-}
-
-.whatsapp-float:hover {
-  transform: scale(1.05);
-}
-
-/* Responsive */
-@media (max-width: 800px) {
-  .header-flex {
-    flex-direction: column;
-    text-align: center;
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .carousel-img {
+    height: 360px;
   }
-  nav ul {
-    gap: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
+
+  .carousel-slide-caption {
+    font-size: 0.88rem;
+    padding: 28px 28px 18px;
   }
-  .carousel-btn {
-    font-size: 1.5rem;
-    padding: 0 12px;
-  }
+
   .section-title {
-    font-size: 2.2rem;
+    font-size: 2.4rem;
+  }
+
+  .casos-head {
+    padding-top: 50px;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 20px;
+  }
+
+  .carousel-img {
+    height: 240px;
+  }
+
+  .carousel-slide-caption {
+    font-size: 0.8rem;
+    padding: 20px 18px 14px;
+  }
+
+  .carousel-dots {
+    margin-top: 20px;
+  }
+
+  .casos-head {
+    padding: 40px 20px 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .section-intro {
+    font-size: 0.98rem;
   }
 }
